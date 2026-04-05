@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangkok Tourist Guide - ဘန်ကောက်လည်ပတ်လမ်းညွှန်</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2C3E50;
+            --secondary: #34495E;
+            --accent: #3498DB;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --info: #3B82F6;
+            --dark: #1a1a2e;
+            --light: #f5f5f5;
+            --white: #fff;
+            --gold: #FFD700;
+            --temple: #B8860B;
+        }
+
+        body {
+            font-family: 'Padauk', 'Myanmar3', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 50%, #90CAF9 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* ============== HEADER ============== */
+        .header {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 50%, #1A252F 100%);
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 50px rgba(44, 62, 80, 0.4);
+            animation: slideInDown 0.6s ease-out;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1), transparent);
+            pointer-events: none;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .lang-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .lang-btn {
+            padding: 10px 16px;
+            border: 2px solid white;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: #2C3E50;
+            border-color: #2C3E50;
+        }
+
+        /* ============== STATS GRID ============== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #2C3E50;
+            animation: slideInUp 0.5s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 900;
+            color: #2C3E50;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        /* ============== QUICK ACCESS ============== */
+        .quick-access {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .quick-btn {
+            background: white;
+            border: 2px solid #2C3E50;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .quick-btn:hover {
+            background: #2C3E50;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .quick-btn-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        /* ============== MAIN LAYOUT ============== */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* ============== SEARCH PANEL ============== */
+        .search-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .search-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #2C3E50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #666;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #E3F2FD;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Padauk', 'Myanmar3', 'Segoe UI', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: #2C3E50;
+            box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Padauk', 'Myanmar3', 'Segoe UI', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(44, 62, 80, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(44, 62, 80, 0.4);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* ============== FILTER LIST ============== */
+        .filter-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .filter-item {
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .filter-item:hover {
+            transform: translateX(5px);
+            border-color: #2C3E50;
+        }
+
+        .filter-item.selected {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            color: white;
+            border-color: #E3F2FD;
+        }
+
+        /* ============== TABS ============== */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 12px 20px;
+            background: #f0f0f0;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            transition: all 0.3s;
+            font-family: 'Padauk', 'Myanmar3', 'Segoe UI', sans-serif;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            color: white;
+            border-color: #E3F2FD;
+            box-shadow: 0 5px 15px rgba(44, 62, 80, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ============== CARDS ============== */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            animation: slideInUp 0.5s ease-out;
+            transition: all 0.3s;
+            border-left: 4px solid #2C3E50;
+        }
+
+        .card:hover {
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #2C3E50;
+        }
+
+        .card-icon {
+            font-size: 28px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #1a1a2e;
+        }
+
+        /* ============== ATTRACTION CARD ============== */
+        .attraction-card {
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2C3E50;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .attraction-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -50px;
+            width: 100px;
+            height: 100px;
+            background: rgba(44, 62, 80, 0.08);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .attraction-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 40px rgba(44, 62, 80, 0.2);
+        }
+
+        .attraction-card.active {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            color: white;
+            border-left-color: white;
+        }
+
+        .attraction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .attraction-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: #2C3E50;
+            margin-bottom: 5px;
+        }
+
+        .attraction-card.active .attraction-name {
+            color: white;
+        }
+
+        .attraction-badge {
+            font-size: 11px;
+            color: white;
+            font-weight: 700;
+            background: #2C3E50;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .attraction-card.active .attraction-badge {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .attraction-info {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .attraction-card.active .attraction-info {
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .attraction-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .attraction-info-icon {
+            min-width: 18px;
+            font-size: 14px;
+        }
+
+        .attraction-rating {
+            display: inline-block;
+            background: #FFD700;
+            color: #333;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-right: 5px;
+        }
+
+        .attraction-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .attraction-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-transform: uppercase;
+            flex: 1;
+        }
+
+        .attraction-btn-primary {
+            background: #2C3E50;
+            color: white;
+        }
+
+        .attraction-btn-primary:hover {
+            background: #1A252F;
+        }
+
+        .attraction-btn-secondary {
+            background: white;
+            color: #2C3E50;
+            border: 2px solid #2C3E50;
+        }
+
+        .attraction-btn-secondary:hover {
+            background: #E3F2FD;
+        }
+
+        .attraction-card.active .attraction-btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-color: white;
+        }
+
+        /* ============== ITINERARY CARD ============== */
+        .itinerary-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498DB;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .itinerary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .itinerary-day {
+            font-size: 16px;
+            font-weight: 800;
+            color: #2C3E50;
+            margin-bottom: 10px;
+        }
+
+        .itinerary-item {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 12px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .itinerary-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            background: #3498DB;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 1px #3498DB;
+        }
+
+        /* ============== INFO BOX ============== */
+        .info-box {
+            background: #FFF3E0;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #F59E0B;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            font-size: 12px;
+            color: #E65100;
+            line-height: 1.6;
+        }
+
+        .info-box-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .danger-box {
+            background: #FFEBEE;
+            border-left-color: #EF4444;
+            color: #C62828;
+        }
+
+        .success-box {
+            background: #E8F5E9;
+            border-left-color: #10B981;
+            color: #1B5E20;
+        }
+
+        .info-box-header {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        /* ============== BADGE ============== */
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .badge-temple {
+            background: #B8860B;
+            color: white;
+        }
+
+        .badge-palace {
+            background: #FFD700;
+            color: #333;
+        }
+
+        .badge-market {
+            background: #10B981;
+            color: white;
+        }
+
+        .badge-nature {
+            background: #3B82F6;
+            color: white;
+        }
+
+        .badge-museum {
+            background: #8B4513;
+            color: white;
+        }
+
+        .badge-entertainment {
+            background: #EC4899;
+            color: white;
+        }
+
+        /* ============== GRID ============== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            padding-left: 40px;
+            padding-bottom: 20px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: #2C3E50;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #2C3E50;
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% - 20px);
+            background: #E3F2FD;
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            color: #2C3E50;
+            margin-bottom: 5px;
+        }
+
+        .timeline-text {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* ============== PRICE TABLE ============== */
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .price-table th,
+        .price-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #E3F2FD;
+            font-size: 12px;
+        }
+
+        .price-table th {
+            background: #E3F2FD;
+            font-weight: 700;
+            color: #2C3E50;
+        }
+
+        .price-table tr:hover {
+            background: #BBDEFB;
+        }
+
+        /* ============== RESPONSIVE ============== */
+        @media (max-width: 1024px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .search-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 25px 20px;
+            }
+
+            .header h1 {
+                font-size: 36px;
+                flex-direction: column;
+            }
+
+            .quick-access {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .nav-tab {
+                width: 100%;
+                text-align: center;
+            }
+
+            .filter-list {
+                max-height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .quick-access {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .attraction-actions {
+                flex-direction: column;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2C3E50;
+            border-radius: 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ============== ALERTS ============== */
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 2000;
+            animation: slideInRight 0.3s ease-out;
+            font-family: 'Padauk', 'Myanmar3', 'Segoe UI', sans-serif;
+            font-weight: 600;
+            max-width: 300px;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert.success {
+            border-left: 4px solid #10B981;
+            color: #059669;
+        }
+
+        .alert.warning {
+            border-left: 4px solid #F59E0B;
+            color: #D97706;
+        }
+
+        .alert.danger {
+            border-left: 4px solid #EF4444;
+            color: #DC2626;
+        }
+
+        .alert.info {
+            border-left: 4px solid #3B82F6;
+            color: #2563EB;
+        }
+
+        /* ============== IMAGE PLACEHOLDER ============== */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .image-card {
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            border-radius: 10px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            border: 2px solid #90CAF9;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .image-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-content">
+            <h1>
+                <span style="font-size: 40px;">🎡</span>
+                Bangkok Tourist Guide
+            </h1>
+            <p id="headerSub">ဘန်ကောက်လည်ပတ်လမ်းညွှန်</p>
+            <p style="font-size: 13px; margin-top: 10px; opacity: 0.9;">🏯 <span id="subText">ဗုဒ္ဓ寺院များ၊ အနုပညာ၊ ရသည့်ကမ္ဘာ</span></p>
+            <div class="lang-selector">
+                <button class="lang-btn active" onclick="setLanguage('my')" id="myBtn">MY</button>
+                <button class="lang-btn" onclick="setLanguage('en')" id="enBtn">EN</button>
+                <button class="lang-btn" onclick="setLanguage('th')" id="thBtn">TH</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- STATS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">40+</div>
+                <div class="stat-label">ဗုဒ္ဓ寺院များ</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">အရှိုးအဟုံး</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">20+</div>
+                <div class="stat-label">အခန်းကျ ရသည့်</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">အလည်အပတ်</div>
+            </div>
+        </div>
+
+        <!-- QUICK ACCESS -->
+        <div class="quick-access">
+            <div class="quick-btn" onclick="switchTab('temples')">
+                <div class="quick-btn-icon">🏯</div>
+                <div>ဗုဒ္ဓ寺院</div>
+            </div>
+            <div class="quick-btn" onclick="switchTab('palaces')">
+                <div class="quick-btn-icon">👑</div>
+                <div>မင်းတရား</div>
+            </div>
+            <div class="quick-btn" onclick="switchTab('markets')">
+                <div class="quick-btn-icon">🏪</div>
+                <div>ဈေးများ</div>
+            </div>
+            <div class="quick-btn" onclick="switchTab('entertainment')">
+                <div class="quick-btn-icon">🎪</div>
+                <div>အရွှင်</div>
+            </div>
+            <div class="quick-btn" onclick="switchTab('nature')">
+                <div class="quick-btn-icon">🌳</div>
+                <div>သဘာဝ</div>
+            </div>
+            <div class="quick-btn" onclick="switchTab('itineraries')">
+                <div class="quick-btn-icon">📍</div>
+                <div>အစီအစဥ်</div>
+            </div>
+        </div>
+
+        <!-- MAIN LAYOUT -->
+        <div class="main-layout">
+            <!-- SEARCH PANEL -->
+            <div class="search-panel">
+                <div class="search-title">
+                    <span>🔍</span>
+                    <span id="searchTitle">လည်ပတ်စရာ</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" id="categoryLabel">အမျိုးအစား</label>
+                    <select class="form-select" id="category" onchange="filterAttractions()">
+                        <option value="">အားလုံး</option>
+                        <option value="temple">ဗုဒ္ဓ寺院</option>
+                        <option value="palace">မင်းတရား</option>
+                        <option value="market">ဈေးများ</option>
+                        <option value="entertainment">အရွှင်</option>
+                        <option value="nature">သဘာဝ</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" id="districtLabel">ခရိုင်</label>
+                    <select class="form-select" id="district" onchange="filterAttractions()">
+                        <option value="">အားလုံး</option>
+                        <option value="old-city">ကျောင်းနည်းမြို့</option>
+                        <option value="silom">ရှီလုံ</option>
+                        <option value="siam">ရှိုင်း</option>
+                        <option value="huai-khwang">ဟွုင်းချွန်</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" id="durationLabel">အချိန်</label>
+                    <select class="form-select" id="duration">
+                        <option value="">အားလုံး</option>
+                        <option value="1-2">၁-၂ နာရီ</option>
+                        <option value="2-4">၂-၄ နာရီ</option>
+                        <option value="4+">၄+ နာရီ</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary btn-block" onclick="resetFilters()">
+                    🔄 <span id="resetBtn">ပြန်မူလ</span>
+                </button>
+
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #E3F2FD;">
+                    <div style="font-size: 12px; font-weight: 700; color: #666; margin-bottom: 15px;">⭐ အများအပြင်</div>
+                    <div class="filter-list" id="popularAttractions"></div>
+                </div>
+            </div>
+
+            <!-- CONTENT AREA -->
+            <div>
+                <!-- NAVIGATION TABS -->
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="switchTab('temples')">🏯 <span id="templesTab">ဗုဒ္ဓ寺院</span></button>
+                    <button class="nav-tab" onclick="switchTab('palaces')">👑 <span id="palacesTab">မင်းတရား</span></button>
+                    <button class="nav-tab" onclick="switchTab('markets')">🏪 <span id="marketsTab">ဈေး</span></button>
+                    <button class="nav-tab" onclick="switchTab('entertainment')">🎪 <span id="entertainmentTab">အရွှင်</span></button>
+                    <button class="nav-tab" onclick="switchTab('nature')">🌳 <span id="natureTab">သဘာဝ</span></button>
+                    <button class="nav-tab" onclick="switchTab('itineraries')">📍 <span id="itinerariesTab">အစီအစဥ်</span></button>
+                </div>
+
+                <!-- TEMPLES TAB -->
+                <div id="temples" class="tab-content active">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🏯</div>
+                            <div class="card-title" id="templesTitle">ဗုဒ္ဓ寺院များ</div>
+                        </div>
+                        <div id="templesList"></div>
+                    </div>
+                </div>
+
+                <!-- PALACES TAB -->
+                <div id="palaces" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">👑</div>
+                            <div class="card-title" id="palacesTitle">မင်းတရားများ</div>
+                        </div>
+                        <div id="palacesList"></div>
+                    </div>
+                </div>
+
+                <!-- MARKETS TAB -->
+                <div id="markets" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🏪</div>
+                            <div class="card-title" id="marketsTitle">ရသည့်ဈေးများ</div>
+                        </div>
+                        <div id="marketsList"></div>
+                    </div>
+                </div>
+
+                <!-- ENTERTAINMENT TAB -->
+                <div id="entertainment" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🎪</div>
+                            <div class="card-title" id="entertainmentTitle">အရွှင်အနုအနုများ</div>
+                        </div>
+                        <div id="entertainmentList"></div>
+                    </div>
+                </div>
+
+                <!-- NATURE TAB -->
+                <div id="nature" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🌳</div>
+                            <div class="card-title" id="natureTitle">သဘာဝလည်ပတ်</div>
+                        </div>
+                        <div id="natureList"></div>
+                    </div>
+                </div>
+
+                <!-- ITINERARIES TAB -->
+                <div id="itineraries" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">📍</div>
+                            <div class="card-title" id="itinerariesTitle">အစီအစဥ်များ</div>
+                        </div>
+                        <div id="itinerariesList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; color: #999; padding: 30px; margin-top: 30px; font-size: 12px;">
+            <p>🎡 Bangkok Tourist Guide | Offline Tourism 2024</p>
+            <p id="disclaimerText">ℹ️ ဤလမ်းညွှန်သည် အွန်လိုင်းမဲ့ လည်ပတ်စရာအချက်အလက်များကို ပြည့်စုံစွာ ပေးစွမ်းပါသည်။</p>
+        </div>
+    </div>
+
+    <script>
+        // ============== TRANSLATIONS ==============
+        const translations = {
+            my: {
+                headerSub: 'ဘန်ကောက်လည်ပတ်လမ်းညွှန်',
+                subText: 'ဗုဒ္ဓ寺院များ၊ အနုပညာ၊ ရသည့်ကမ္ဘာ',
+                disclaimerText: 'ဤလမ်းညွှန်သည် အွန်လိုင်းမဲ့ လည်ပတ်စရာအချက်အလက်များကို ပြည့်စုံစွာ ပေးစွမ်းပါသည်။',
+                searchTitle: 'လည်ပတ်စရာ',
+                categoryLabel: 'အမျိုးအစား',
+                districtLabel: 'ခရိုင်',
+                durationLabel: 'အချိန်',
+                resetBtn: 'ပြန်မူလ'
+            },
+            en: {
+                headerSub: 'Bangkok Tourist Guide',
+                subText: 'Temples, Arts, Tourist Attractions',
+                disclaimerText: 'This guide provides complete offline tourism information.',
+                searchTitle: 'Search Attractions',
+                categoryLabel: 'Category',
+                districtLabel: 'District',
+                durationLabel: 'Duration',
+                resetBtn: 'Reset'
+            },
+            th: {
+                headerSub: 'คู่มือท่องเที่ยวกรุงเทพ',
+                subText: 'วัดพระ ศิลปะ สถานที่ท่องเที่ยว',
+                disclaimerText: 'คู่มือนี้ให้ข้อมูลท่องเที่ยวแบบออฟไลน์ที่สมบูรณ์',
+                searchTitle: 'ค้นหาสถานที่ท่องเที่ยว',
+                categoryLabel: 'หมวดหมู่',
+                districtLabel: 'เขต',
+                durationLabel: 'ระยะเวลา',
+                resetBtn: 'รีเซ็ต'
+            }
+        };
+
+        // ============== DATABASE ==============
+        const attractionsData = [
+            // TEMPLES
+            {
+                id: 'temple1',
+                name: 'Grand Palace',
+                category: 'temple',
+                district: 'old-city',
+                type: 'Palace & Temple',
+                image: '🏯',
+                rating: 4.9,
+                reviews: 5500,
+                address: 'Na Phra Lan Rd., Old City',
+                description: 'ဘန်ကောက်အကြီးမားဆုံး သမိုင်းဝင်အနုပညာကျောင်း',
+                hours: '08:30 - 15:30',
+                ticket: '500 ฿',
+                duration: '2-3 hours',
+                highlights: ['Emerald Buddha', 'Royal Decorations', 'Photography Spots'],
+                phone: '+66 2 623 5500',
+                tips: 'မနက်ဆ早အမျိုးမျိုး လည်ပတ်ပါ'
+            },
+            {
+                id: 'temple2',
+                name: 'Wat Pho',
+                category: 'temple',
+                district: 'old-city',
+                type: 'Buddhist Temple',
+                image: '🕉️',
+                rating: 4.8,
+                reviews: 4200,
+                address: 'Sanam Chai Rd., Old City',
+                description: 'ကြီးမားသည့် အိုးအစ်ဘုဒ္ဓ',
+                hours: '08:00 - 18:00',
+                ticket: '100 ฿',
+                duration: '1-2 hours',
+                highlights: ['Reclining Buddha', 'Massage School', 'Golden Stupas'],
+                phone: '+66 2 225 9595',
+                tips: 'အာခြင်းအရုံးကျောင်းများ စမ်းသုံးပါ'
+            },
+            {
+                id: 'temple3',
+                name: 'Wat Saket',
+                category: 'temple',
+                district: 'old-city',
+                type: 'Ancient Temple',
+                image: '🏔️',
+                rating: 4.7,
+                reviews: 3000,
+                address: 'Chakraphet Rd., Pom Prap',
+                description: 'သမိုင်းဝင်ကြီးမားသည့်ကျောင်း သုံးတန်းသည့်ဘုံ',
+                hours: '09:00 - 17:00',
+                ticket: 'အခမ်း',
+                duration: '1-2 hours',
+                highlights: ['Golden Mount', 'Panoramic Views', 'Temple Fair'],
+                phone: '+66 2 221 2954',
+                tips: 'အကျီအစီကျ မြုံ့တန်သည့်ကြီးမားသည့်သုံးတန်းခြင်း'
+            },
+            {
+                id: 'temple4',
+                name: 'Wat Benchamabophit',
+                category: 'temple',
+                district: 'old-city',
+                type: 'Royal Temple',
+                image: '✨',
+                rating: 4.6,
+                reviews: 2500,
+                address: 'Rama V Rd., Dusit',
+                description: 'တိုက်ခိုက်ကျောင်းအလှတစ်ခု အစင်းအလင်း',
+                hours: '08:00 - 17:00',
+                ticket: 'အခမ်း',
+                duration: '1 hour',
+                highlights: ['Marble Temple', 'Peaceful Atmosphere', 'Alms Ceremony'],
+                phone: '+66 2 282 7900',
+                tips: 'လူအများမကြီးသည့်ကျောင်း'
+            },
+
+            // PALACES
+            {
+                id: 'palace1',
+                name: 'Royal Palace',
+                category: 'palace',
+                district: 'old-city',
+                type: 'Royal Residence',
+                image: '👑',
+                rating: 4.9,
+                reviews: 5000,
+                address: 'Na Phra Lan Rd., Old City',
+                description: 'တိုင်ျ့ယားမင်းသားအရိုးအမြတ်ဆုံး',
+                hours: '08:30 - 15:30',
+                ticket: '500 ฿',
+                duration: '2-3 hours',
+                highlights: ['Throne Hall', 'Sacred Ornaments', 'Royal Guards'],
+                phone: '+66 2 623 5500',
+                tips: 'အသုံးအဆောင်ဘိုးဘွားများ သိုလွှတ်စွာ'
+            },
+
+            // MARKETS
+            {
+                id: 'market1',
+                name: 'Damnoen Saduak Floating Market',
+                category: 'market',
+                district: 'ratchaburi',
+                type: 'Floating Market',
+                image: '⛵',
+                rating: 4.5,
+                reviews: 3800,
+                address: 'Ratchaburi Province',
+                description: 'ရေပြင်မှာ ကုန်သည်များ ကျယ်ကျယ်လောင်',
+                hours: '06:00 - 12:00',
+                ticket: 'အခမ်း + ခရီး',
+                duration: '3-4 hours',
+                highlights: ['Boat Rides', 'Local Products', 'Photo Opportunities'],
+                phone: '+66 32 724 300',
+                tips: 'အစောစီးလည်ပတ်ပါ'
+            },
+            {
+                id: 'market2',
+                name: 'Chatuchak Weekend Market',
+                category: 'market',
+                district: 'chatuchak',
+                type: 'Night Market',
+                image: '🏪',
+                rating: 4.6,
+                reviews: 4500,
+                address: 'Kamphaeng Phet 2 Rd.',
+                description: 'အပတ်စဉ်ဈေးအကြီးမားဆုံး',
+                hours: 'Sat-Sun 09:00-18:00',
+                ticket: 'အခမ်း',
+                duration: '4-5 hours',
+                highlights: ['15,000+ Stalls', 'Local Crafts', 'Street Food'],
+                phone: '+66 2 272 4440',
+                tips: 'အစီအစဥ်အတိုင်း လည်ပတ်စွာ'
+            },
+
+            // ENTERTAINMENT
+            {
+                id: 'entertainment1',
+                name: 'Muay Thai Boxing',
+                category: 'entertainment',
+                district: 'silom',
+                type: 'Sports Arena',
+                image: '🥊',
+                rating: 4.7,
+                reviews: 2200,
+                address: 'Rama IV Rd., Pathumwan',
+                description: 'ထိုင်းအားကစားတိုက်ခိုက်ပွဲများ',
+                hours: '17:00 - 22:00',
+                ticket: '500-1500 ฿',
+                duration: '2-3 hours',
+                highlights: ['Professional Fights', 'Betting Available', 'VIP Seats'],
+                phone: '+66 2 215 1110',
+                tips: 'ကြိုတင်တစ်မျိုးခေါ်ယူခြင်း'
+            },
+            {
+                id: 'entertainment2',
+                name: 'Siam Niramit',
+                category: 'entertainment',
+                district: 'siam',
+                type: 'Cultural Show',
+                image: '🎭',
+                rating: 4.6,
+                reviews: 3100,
+                address: 'Huay Khwang Rd., Huay Khwang',
+                description: 'ထိုင်းယဉ်ကျေးမှုအဖျေံအသုံးပြုခြင်း',
+                hours: '20:00 - 21:30',
+                ticket: '800-1500 ฿',
+                duration: '2 hours',
+                highlights: ['Thai Culture', 'Spectacular Scenes', 'Dinner Package'],
+                phone: '+66 2 649 9222',
+                tips: 'အစီအစဥ်အင်္ဂလိပ်ပြောင်းလဲခြင်း'
+            },
+
+            // NATURE
+            {
+                id: 'nature1',
+                name: 'Lumphini Park',
+                category: 'nature',
+                district: 'silom',
+                type: 'Public Park',
+                image: '🌳',
+                rating: 4.5,
+                reviews: 2000,
+                address: 'Rama IV Rd., Silom',
+                description: 'ဘန်ကောက်အလယ်ဗဟိုမြို့ရှိ သဘာဝကွင်း',
+                hours: '04:30 - 21:00',
+                ticket: 'အခမ်း',
+                duration: '1-2 hours',
+                highlights: ['Lake', 'Tai Chi Classes', 'Jogging Track', 'Lizards'],
+                phone: '+66 2 252 7969',
+                tips: 'မနက်ခင်းလည်ပတ်ခြင်း အကောင်းဆုံး'
+            }
+        ];
+
+        const itinerariesData = [
+            {
+                id: 'itinerary1',
+                title: 'ဘန်ကောက် ၁ ရက်လည်ပတ်အစီအစဥ်',
+                days: [
+                    {
+                        day: 'အစတွင်',
+                        activities: [
+                            '08:00 - Grand Palace အသွားအလည်',
+                            '12:00 - လကလည်ကင်း အစားအသောက်',
+                            '14:00 - Wat Pho လည်ပတ်ခြင်း',
+                            '18:00 - Chao Phraya မြစ်ခြင်း လည်ပတ်စွာ'
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'itinerary2',
+                title: 'ဘန်ကောက် ၂ ရက်လည်ပတ်အစီအစဥ်',
+                days: [
+                    {
+                        day: 'နံနက်ဆုံး',
+                        activities: [
+                            '07:00 - Lumphini Park တက္ကစီ',
+                            '09:00 - Chatuchak Market အသွားအလည်',
+                            '13:00 - အစားအသောက်အခြင်း',
+                            '15:00 - ရှီလုံစည်းခေါင်းအသွားအလည်'
+                        ]
+                    },
+                    {
+                        day: 'ည',
+                        activities: [
+                            '18:00 - Muay Thai အသုံးပြုခြင်း',
+                            '21:00 - ည ဈေး အသွားအလည်',
+                            '23:00 - အစားအသောက်အခြင်း'
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'itinerary3',
+                title: 'ဘန်ကောက် အည/အစ လည်ပတ်ခြင်း',
+                days: [
+                    {
+                        day: 'အစုံ',
+                        activities: [
+                            '06:00 - ရေပြင်ဈေး အသွားအလည်',
+                            '12:00 - အစားအသောက်အခြင်း',
+                            '14:00 - မင်းတရားအရိုးအမြတ်များ',
+                            '18:00 - အည ဈေး လည်ပတ်ခြင်း'
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // ============== STATE ==============
+        let state = {
+            currentLanguage: 'my',
+            currentTab: 'temples',
+            allAttractions: [...attractionsData]
+        };
+
+        // ============== INITIALIZATION ==============
+        function init() {
+            setLanguage('my');
+            renderTemples();
+            renderPalaces();
+            renderMarkets();
+            renderEntertainment();
+            renderNature();
+            renderItineraries();
+            populatePopularAttractions();
+        }
+
+        // ============== LANGUAGE ==============
+        function setLanguage(lang) {
+            state.currentLanguage = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            if (lang === 'my') document.getElementById('myBtn').classList.add('active');
+            else if (lang === 'en') document.getElementById('enBtn').classList.add('active');
+            else document.getElementById('thBtn').classList.add('active');
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById('headerSub').textContent = translations[state.currentLanguage].headerSub || translations['en'].headerSub;
+            document.getElementById('subText').textContent = translations[state.currentLanguage].subText || translations['en'].subText;
+            document.getElementById('disclaimerText').textContent = translations[state.currentLanguage].disclaimerText || translations['en'].disclaimerText;
+            document.getElementById('searchTitle').textContent = translations[state.currentLanguage].searchTitle || translations['en'].searchTitle;
+            document.getElementById('categoryLabel').textContent = translations[state.currentLanguage].categoryLabel || translations['en'].categoryLabel;
+            document.getElementById('districtLabel').textContent = translations[state.currentLanguage].districtLabel || translations['en'].districtLabel;
+            document.getElementById('durationLabel').textContent = translations[state.currentLanguage].durationLabel || translations['en'].durationLabel;
+            document.getElementById('resetBtn').textContent = translations[state.currentLanguage].resetBtn || translations['en'].resetBtn;
+        }
+
+        // ============== TAB SWITCHING ==============
+        function switchTab(tab) {
+            state.currentTab = tab;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tab).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.nav-tab')?.classList.add('active');
+        }
+
+        // ============== RENDER FUNCTIONS ==============
+        function renderTemples() {
+            let html = '';
+            attractionsData.filter(a => a.category === 'temple').forEach(attraction => {
+                html += createAttractionCard(attraction);
+            });
+            document.getElementById('templesList').innerHTML = html;
+        }
+
+        function renderPalaces() {
+            let html = '';
+            attractionsData.filter(a => a.category === 'palace').forEach(attraction => {
+                html += createAttractionCard(attraction);
+            });
+            document.getElementById('palacesList').innerHTML = html;
+        }
+
+        function renderMarkets() {
+            let html = '';
+            attractionsData.filter(a => a.category === 'market').forEach(attraction => {
+                html += createAttractionCard(attraction);
+            });
+            document.getElementById('marketsList').innerHTML = html;
+        }
+
+        function renderEntertainment() {
+            let html = '';
+            attractionsData.filter(a => a.category === 'entertainment').forEach(attraction => {
+                html += createAttractionCard(attraction);
+            });
+            document.getElementById('entertainmentList').innerHTML = html;
+        }
+
+        function renderNature() {
+            let html = '';
+            attractionsData.filter(a => a.category === 'nature').forEach(attraction => {
+                html += createAttractionCard(attraction);
+            });
+            document.getElementById('natureList').innerHTML = html;
+        }
+
+        function createAttractionCard(attraction) {
+            return `
+                <div class="attraction-card">
+                    <div class="attraction-header">
+                        <div>
+                            <div class="attraction-name">${attraction.name}</div>
+                            <div class="attraction-badge">${attraction.type}</div>
+                        </div>
+                        <div style="font-size: 24px;">${attraction.image}</div>
+                    </div>
+
+                    <div class="attraction-info">
+                        <div class="attraction-info-item">
+                            <div class="attraction-info-icon">⭐</div>
+                            <div>
+                                <span class="attraction-rating">${attraction.rating}/5</span>
+                                ${attraction.reviews} ပြန်လည်ဆန်းစစ်ခြင်း
+                            </div>
+                        </div>
+                        <div class="attraction-info-item">
+                            <div class="attraction-info-icon">📍</div>
+                            <div><strong>${attraction.address}</strong></div>
+                        </div>
+                        <div class="attraction-info-item">
+                            <div class="attraction-info-icon">📝</div>
+                            <div>${attraction.description}</div>
+                        </div>
+                        <div class="attraction-info-item">
+                            <div class="attraction-info-icon">🕐</div>
+                            <div><strong>အချိန်:</strong> ${attraction.hours}</div>
+                        </div>
+                        <div class="attraction-info-item">
+                            <div class="attraction-info-icon">🎫</div>
+                            <div><strong>ခွင့်ခွင့်:</strong> ${attraction.ticket}</div>
+                        </div>
+                        <div class="attraction-info-item">
+                            <div class="attraction-info-icon">⏱️</div>
+                            <div><strong>အချိန်ကြာ:</strong> ${attraction.duration}</div>
+                        </div>
+                        <div class="attraction-info-item">
+                            <div class="attraction-info-icon">✨</div>
+                            <div><strong>အဓိကအနုအနု:</strong> ${attraction.highlights.join(', ')}</div>
+                        </div>
+                        <div class="attraction-info-item">
+                            <div class="attraction-info-icon">📞</div>
+                            <div>${attraction.phone}</div>
+                        </div>
+                        <div class="attraction-info-item">
+                            <div class="attraction-info-icon">💡</div>
+                            <div><strong>အကြံအစည်:</strong> ${attraction.tips}</div>
+                        </div>
+                    </div>
+
+                    <div class="attraction-actions">
+                        <button class="attraction-btn attraction-btn-primary" onclick="saveAttraction('${attraction.id}')">❤️ သိမ်းဆည်း</button>
+                        <button class="attraction-btn attraction-btn-secondary" onclick="showDetails('${attraction.id}')">📍 ဆင့်ခြင်း</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderItineraries() {
+            let html = '<div class="grid-2">';
+            itinerariesData.forEach(itinerary => {
+                html += `
+                    <div class="itinerary-card">
+                        <div class="itinerary-day">${itinerary.title}</div>
+                        <div class="timeline">
+                            ${itinerary.days.map(dayItem => `
+                                <div style="margin-bottom: 20px;">
+                                    <div style="font-weight: 700; color: #2C3E50; margin-bottom: 10px;">📅 ${dayItem.day}</div>
+                                    ${dayItem.activities.map(activity => `
+                                        <div class="itinerary-item">${activity}</div>
+                                    `).join('')}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button class="btn btn-primary btn-block" style="margin-top: 15px;" onclick="selectItinerary('${itinerary.id}')">
+                            📍 အစီအစဥ်ရွေးချယ်ခြင်း
+                        </button>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            document.getElementById('itinerariesList').innerHTML = html;
+        }
+
+        function populatePopularAttractions() {
+            let html = '';
+            attractionsData.slice(0, 5).forEach(attraction => {
+                html += `
+                    <div class="filter-item" onclick="selectAttraction('${attraction.id}')">
+                        <div style="font-weight: 700;">${attraction.name}</div>
+                        <div style="font-size: 10px; color: #999;">⭐ ${attraction.rating} | ${attraction.type}</div>
+                    </div>
+                `;
+            });
+            document.getElementById('popularAttractions').innerHTML = html;
+        }
+
+        // ============== UTILITIES ==============
+        function filterAttractions() {
+            const category = document.getElementById('category').value;
+            const district = document.getElementById('district').value;
+
+            state.allAttractions = attractionsData.filter(attraction => {
+                let match = true;
+                if (category && attraction.category !== category) match = false;
+                if (district && attraction.district !== district) match = false;
+                return match;
+            });
+
+            renderTemples();
+            showAlert('✓ လည်ပတ်စရာများ အဆင့်သတ်မှတ်ပါခြင်း', 'success');
+        }
+
+        function resetFilters() {
+            document.getElementById('category').value = '';
+            document.getElementById('district').value = '';
+            document.getElementById('duration').value = '';
+            state.allAttractions = [...attractionsData];
+            renderTemples();
+            showAlert('✓ အချို့ သတ်မှတ်မှုများ ပြန်မူလ', 'success');
+        }
+
+        function selectAttraction(attractionId) {
+            const attraction = attractionsData.find(a => a.id === attractionId);
+            if (attraction) {
+                showAlert(`✓ ${attraction.name} ရွေးချယ်ပါခြင်း`, 'info');
+            }
+        }
+
+        function selectItinerary(itineraryId) {
+            const itinerary = itinerariesData.find(i => i.id === itineraryId);
+            if (itinerary) {
+                showAlert(`✓ ${itinerary.title} ရွေးချယ်ပါခြင်း`, 'success');
+            }
+        }
+
+        function saveAttraction(attractionId) {
+            const attraction = attractionsData.find(a => a.id === attractionId);
+            if (attraction) {
+                showAlert(`❤️ ${attraction.name} သိမ်းဆည်းပြီးပါပြီ`, 'success');
+            }
+        }
+
+        function showDetails(attractionId) {
+            const attraction = attractionsData.find(a => a.id === attractionId);
+            if (attraction) {
+                showAlert(`📍 ${attraction.name}\n${attraction.address}\n⭐ ${attraction.rating}/5`, 'info');
+            }
+        }
+
+        function showAlert(message, type = 'info') {
+            const alert = document.createElement('div');
+            alert.className = `alert ${type}`;
+            alert.innerHTML = `<span style="font-size: 18px;">${
+                type === 'success' ? '✓' :
+                type === 'warning' ? '⚠️' :
+                type === 'danger' ? '🚨' :
+                'ℹ️'
+            }</span><span>${message}</span>`;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 4000);
+        }
+
+        // ============== INITIALIZATION ==============
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
+```
